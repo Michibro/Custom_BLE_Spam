@@ -1,0 +1,49 @@
+
+name: Build Beacon Studio Pro
+
+on:
+  push:
+    branches:
+      - beacon_studio
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare local editor sources
+        run: |
+          mkdir -p local_editor
+          cp application.fam local_editor/
+          cp beacon_studio.c local_editor/
+          cp custom_message.{c,h} local_editor/
+          cp message_editor.{c,h} local_editor/
+          cp device_name_editor.{c,h} local_editor/
+          cp studio_menu.{c,h} local_editor/
+          cp message_preview.{c,h} local_editor/
+          cp profile_storage.{c,h} local_editor/
+          cp profile_menu.{c,h} local_editor/
+          cp compatibility.{c,h} local_editor/
+          cp studio_settings.{c,h} local_editor/
+          cp ble_spam_10px.png local_editor/
+          cp -r icons local_editor/
+
+      - name: Install build tools
+        run: python3 -m pip install ufbt
+
+      - name: Build local editor
+        working-directory: local_editor
+        run: ufbt
+
+      - name: Upload application
+        uses: actions/upload-artifact@v4
+        with:
+          name: Beacon-Studio-Pro
+          path: local_editor/dist/*.fap
+          if-no-files-found: error
