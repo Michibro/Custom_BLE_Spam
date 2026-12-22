@@ -385,7 +385,7 @@ static void draw_callback(Canvas* canvas, void* ctx) {
 
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_icon(canvas, 4, 3, protocol ? protocol->icon : &I_ble);
-    canvas_draw_str(canvas, 14, 12, "BLE Spam");
+    canvas_draw_str(canvas, 4, 12, "Beacon Studio Pro");
 
     switch(state->index) {
     case PageHelpApps:
@@ -479,7 +479,7 @@ static void draw_callback(Canvas* canvas, void* ctx) {
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str(canvas, 4, 46, attack->text);
 
-        elements_button_center(canvas, state->advertising ? "Stop" : "Start");
+        elements_button_center(canvas, state->advertising ? "End" : "Begin");
         break;
     }
     }
