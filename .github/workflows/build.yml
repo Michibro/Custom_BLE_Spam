@@ -1,7 +1,8 @@
 
-name: Build Beacon Studio Pro
+name: Build Beacon Studio Pro - Momentum
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - beacon_studio
@@ -37,6 +38,10 @@ jobs:
       - name: Install build tools
         run: python3 -m pip install ufbt
 
+      - name: Install Momentum SDK
+        run: |
+          ufbt update --hw-target=f7 --url=https://github.com/Next-Flip/Momentum-Firmware/releases/download/mntm-012/flipper-z-f7-sdk-mntm-012.zip
+
       - name: Build local editor
         working-directory: local_editor
         run: ufbt
@@ -44,6 +49,6 @@ jobs:
       - name: Upload application
         uses: actions/upload-artifact@v4
         with:
-          name: Beacon-Studio-Pro
+          name: Beacon-Studio-Pro-Momentum-87.1
           path: local_editor/dist/*.fap
           if-no-files-found: error
